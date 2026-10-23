@@ -1,10 +1,12 @@
 # NOTES — S01 · Repo restructure
 
 ## Intent
-All I built was a restructure for the hub. I also added dark mode based on the computer's setting.
+All I built was a restructure for the hub. This is for myself and everybody reading the website to make it a bit easier to parse, specifically the instructor. This restructure moved all my old work into an archive folder, as well as adding the starting template and replacing my real name with a pseudonym where needed.
 
 ## AI use
-I used Claude Code, not copilot like the assignment assumes. I specifically told it to restructure the hub and style it with light/dark mode. I also told it to replace my real name with a pseudonym because of the repo being public.
+I used Claude Code, not copilot like the assignment assumes.
+"Can you dig deeper into each of the section names (i wanna know why it's 'aria-labelledby' specifically…) and into the styling near the top?"
+"Put eeoo2beeboo on the hub, rather use a pseudonym than my real name if possible."
 
 ## Accepted / changed / rejected
 I kept everything, the website works and I didn't have anything specific in mind for it. I do think I'll try and tweak it a little more for the next sparks, but for this assignment I think we're all good. I may also ask it to redo some things later if I get frustrated with the layout.
