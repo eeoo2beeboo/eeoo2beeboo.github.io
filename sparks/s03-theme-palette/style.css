@@ -1,0 +1,119 @@
+/* The palette, listed once. Everything below uses these names. */
+:root {
+  --void: #18141F;   /* Page background: "The Void," near-black */
+  --blue: #5CC9F5;   /* Text: Gumball and Nicole blue */
+  --orange: #FF871F; /* Accent: Darwin orange */
+  --pink: #FF80B7;   /* Highlight: Anais and Richard pink */
+}
+
+body {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--blue);
+  background: var(--void);
+}
+
+h1 {
+  padding: 1rem;
+  color: var(--void);
+  background: linear-gradient(90deg, var(--blue), var(--pink), var(--orange));
+  /* Hard offset shadow for a retro, cut-out sticker look */
+  box-shadow: 0.4rem 0.4rem 0 var(--pink);
+}
+
+h2 {
+  color: var(--orange);
+}
+
+a {
+  color: var(--pink);
+  text-decoration: underline;
+}
+
+button {
+  font: inherit;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  color: var(--void);
+  background: var(--orange);
+  border: 3px solid var(--pink);
+  cursor: pointer;
+}
+
+/* Offset keeps the outline on the dark background, so it shows on every element */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 4px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 1rem;
+  border: 3px solid var(--blue);
+  box-shadow: 0.3rem 0.3rem 0 var(--orange);
+}
+
+/* A slight tilt on every other card for some cartoon chaos
+ - Ethan's note: I commented this out since it made it look a lil weird.
+.card:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+ - dang apparently this one needs to be commented out too
+.card:nth-child(even) {
+  transform: rotate(1deg);
+}
+*/
+
+.card h3 {
+  margin-top: 0;
+}
+
+.swatch {
+  height: 4rem;
+  border: 3px solid var(--blue);
+}
+
+.swatch-void { background: var(--void); }
+.swatch-blue { background: var(--blue); }
+.swatch-orange { background: var(--orange); }
+.swatch-pink { background: var(--pink); }
+
+code {
+  display: block;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  font-weight: bold;
+  text-align: left;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  border: 1px solid var(--blue);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transform: none;
+  }
+}

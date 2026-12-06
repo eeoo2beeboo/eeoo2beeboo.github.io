@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gumball Theme Palette — eeoo2beeboo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>The Amazing World of Gumball: Theme Palette</h1>
+  </header>
+
+  <main>
+    <section aria-labelledby="about">
+      <h2 id="about">About this theme</h2>
+      <p>I wanted this theme to feel a bit... chaotic, I guess, maybe slightly retro, just like the show. The four colors are inspired by the main characters' colors (hence the names), with a black color to round it out. The name "The Void" is a reference to an episode of the same name.</p>
+    </section>
+
+    <section aria-labelledby="palette">
+      <h2 id="palette">The palette</h2>
+      <ul class="cards">
+        <li class="card">
+          <div class="swatch swatch-void"></div>
+          <h3>The Void</h3>
+          <p>Page background</p>
+          <code>#18141F</code>
+          <code>rgb(24, 20, 31)</code>
+          <code>hsl(262, 22%, 10%)</code>
+        </li>
+        <li class="card">
+          <div class="swatch swatch-blue"></div>
+          <h3>Gumball Blue</h3>
+          <p>Body text</p>
+          <code>#5CC9F5</code>
+          <code>rgb(92, 201, 245)</code>
+          <code>hsl(197, 88%, 66%)</code>
+        </li>
+        <li class="card">
+          <div class="swatch swatch-orange"></div>
+          <h3>Darwin Orange</h3>
+          <p>Accent: subheadings and buttons</p>
+          <code>#FF871F</code>
+          <code>rgb(255, 135, 31)</code>
+          <code>hsl(28, 100%, 56%)</code>
+        </li>
+        <li class="card">
+          <div class="swatch swatch-pink"></div>
+          <h3>Anais Pink</h3>
+          <p>Highlight: links and focus outlines</p>
+          <code>#FF80B7</code>
+          <code>rgb(255, 128, 183)</code>
+          <code>hsl(334, 100%, 75%)</code>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sample">
+      <h2 id="sample">Sample</h2>
+      <p>This is body text in Gumball Blue on The Void. Here is <a href="../s02-episode-guide-rerun/">a link to my episode guide</a>, underlined so it doesn't depend on color alone.</p>
+      <button type="button" onclick="window.location.href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'">Sample button</button>
+    </section>
+
+    <section aria-labelledby="contrast">
+      <h2 id="contrast">Contrast check</h2>
+      <table>
+        <caption>Every text and background pair, checked with the WebAIM Contrast Checker</caption>
+        <thead>
+          <tr>
+            <th scope="col">Text</th>
+            <th scope="col">Background</th>
+            <th scope="col">Ratio</th>
+            <th scope="col">Usage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Gumball Blue</th>
+            <td>The Void</td>
+            <td>9.6:1</td>
+            <td>Body text</td>
+          </tr>
+          <tr>
+            <th scope="row">Darwin Orange</th>
+            <td>The Void</td>
+            <td>7.54:1</td>
+            <td>Body text</td>
+          </tr>
+          <tr>
+            <th scope="row">Anais Pink</th>
+            <td>The Void</td>
+            <td>7.79:1</td>
+            <td>Body text</td>
+          </tr>
+          <tr>
+            <th scope="row">The Void</th>
+            <td>Darwin Orange (button)</td>
+            <td>7.54:1</td>
+            <td>Body text</td>
+          </tr>
+          <tr>
+            <th scope="row">The Void</th>
+            <td>Gumball Blue (lightest point of the heading gradient)</td>
+            <td>9.6:1</td>
+            <td>Body text</td>
+          </tr>
+          <tr>
+            <th scope="row">The Void</th>
+            <td>Anais Pink (middle of the heading gradient)</td>
+            <td>7.79:1</td>
+            <td>Body text</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../../">Back to the DIGHT 250 hub</a></p>
+  </footer>
+</body>
+</html>
