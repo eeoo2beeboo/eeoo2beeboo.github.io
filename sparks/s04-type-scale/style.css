@@ -1,0 +1,103 @@
+:root {
+  --bg: #0B0F14;     /* Near-black screen */
+  --text: #D7E2EA;   /* Soft white body text */
+  --yellow: #FCEE0A; /* Neon yellow: main heading and links */
+  --cyan: #00F0FF;   /* Neon cyan: subheadings and borders */
+}
+
+/* Rajdhani is the one web font (loaded in the HTML); body text uses the system font */
+body {
+  margin: 0 auto;
+  padding: 1rem;
+  max-width: 65ch;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  /* Faint horizontal lines like an old monitor */
+  background:
+    repeating-linear-gradient(0deg, rgb(0 240 255 / 0.04) 0 2px, transparent 2px 4px),
+    var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Rajdhani", system-ui, sans-serif;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Type scale: each step is 1.333 times the one below it */
+h1 {
+  font-size: 3.157rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+h2 {
+  font-size: 2.369rem;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+h3 {
+  font-size: 1.777rem;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+/* Terminal prompt in front of each section heading */
+h2::before {
+  content: "> ";
+  color: var(--yellow);
+}
+
+.system-label {
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+  color: var(--cyan);
+}
+
+/* Blinking cursor after the system label */
+.system-label::after {
+  content: "_";
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .system-label::after {
+    animation: none;
+  }
+}
+
+section {
+  margin-block: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--cyan);
+  /* Clipped corner, like a HUD panel */
+  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%);
+}
+
+blockquote {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 4px solid var(--yellow);
+  font-size: 1.333rem;
+}
+
+a {
+  color: var(--yellow);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}

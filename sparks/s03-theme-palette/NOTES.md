@@ -14,5 +14,7 @@ I kept most of the page. Originally, the agent had rotated the cards to try and 
 I actually looked this up so I could add a specific part to the page! An initial search on how to link using a <button> instead of a <a> told me to use a bit of javascript with "onclick='window.location.href'...''", though I understand now that's not a very clean way to do it, especially since we're not working with javascript and I don't totally understand what I was doing. Next time, when writing my own code, I'll use CSS to style a normal <a> as a button instead of trying to force <button>.
 MDN link to the <button> tag: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button
 
+Update: apparently the validator checks for javascript, so I changed it. It now uses an <a> haha.
+
 ## Open questions
 I still don't entirely understand what I was doing with the button javascript, but I don't think I have to worry about it for now. Other than that, I understand this pretty well. My agent recommended digging deeper into HSL, but I understand it pretty well, coming off of Scratch, where the color values are very similar.

@@ -33,19 +33,19 @@ a {
   text-decoration: underline;
 }
 
-button {
-  font: inherit;
+/* A link styled to look like a button */
+.button {
+  display: inline-block;
   font-weight: bold;
   padding: 0.5rem 1rem;
   color: var(--void);
   background: var(--orange);
   border: 3px solid var(--pink);
-  cursor: pointer;
+  text-decoration: none;
 }
 
 /* Offset keeps the outline on the dark background, so it shows on every element */
-a:focus-visible,
-button:focus-visible {
+a:focus-visible {
   outline: 3px solid var(--pink);
   outline-offset: 4px;
 }
