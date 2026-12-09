@@ -1,0 +1,99 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #101216;     /* Facility black */
+  --panel: #1A1D24;  /* Card background */
+  --text: #E6E9EE;   /* Body text */
+  --sisu: #6FB8FF;   /* Sisu blue: links, borders, focus */
+  --blight: #FF7A45; /* Blight orange: headings */
+}
+
+body {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--blight);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--sisu);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--sisu);
+  outline-offset: 3px;
+}
+
+/* Header: title on one side, nav on the other; wraps when there isn't room */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--sisu);
+}
+
+.site-header h1 {
+  margin: 0;
+}
+
+/* Nav links in a flex row with gap (not inline-block like S05) */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 0.5rem 0.875rem;
+  border: 2px solid var(--sisu);
+  text-decoration: none;
+}
+
+/* Featured cards: as many per row as fit, each at least 14rem wide */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  flex: 1 1 14rem;
+  padding: 1rem;
+  background: var(--panel);
+  border-top: 4px solid var(--blight);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+/* The sections the cards jump to */
+.layer {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--sisu);
+}
