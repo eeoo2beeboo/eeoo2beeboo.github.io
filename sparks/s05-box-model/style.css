@@ -1,0 +1,83 @@
+/* Width and height include padding and border, so boxes are the size you set */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0E0B16;     /* Deep violet-black */
+  --text: #E4DEF2;   /* Pale lavender body text */
+  --violet: #B98CFF; /* Reverie violet: headings and borders */
+  --teal: #3FE0C5;   /* Tranceware teal: links and focus */
+}
+
+body {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1,
+h2 {
+  color: var(--violet);
+  line-height: 1.2;
+}
+
+/* Nav: links side by side, each a big tap target */
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav li {
+  display: inline-block;
+  margin: 0 0.5rem 0.5rem 0;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--teal);
+  color: var(--teal);
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: var(--teal);
+  color: var(--bg);
+}
+
+a {
+  color: var(--teal);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+
+/* The two boxed sections */
+section {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--violet);
+}
+
+section h2 {
+  margin-top: 0;
+}
+
+dt {
+  font-weight: bold;
+  color: var(--teal);
+}
+
+dd {
+  margin: 0 0 1rem 1rem;
+}
