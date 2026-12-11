@@ -1,0 +1,106 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #12161C;     /* Dark editor gray */
+  --panel: #1C222B;  /* Sidebar and table background */
+  --text: #E3E7ED;   /* Body text */
+  --accent: #7FD18B; /* "Pass" green: headings, links, borders */
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible,
+.table-scroll:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Base (phones): one column, everything stacked in HTML order */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+aside {
+  padding: 1rem;
+  background: var(--panel);
+  border-left: 4px solid var(--accent);
+}
+
+aside h2 {
+  margin-top: 0;
+}
+
+/* Wider screens: once one column of text gets too long to read comfortably,
+   bring the sidebar up beside the main content */
+@media (min-width: 50em) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    grid-template-areas:
+      "header header"
+      "main   aside"
+      "footer footer";
+  }
+
+  .page > header { grid-area: header; }
+  .page > main   { grid-area: main; }
+  .page > aside  { grid-area: aside; align-self: start; }
+  .page > footer { grid-area: footer; }
+}
+
+/* The table scrolls inside its own box, so it never pushes the page sideways */
+.table-scroll {
+  overflow-x: auto;
+  background: var(--panel);
+}
+
+table {
+  border-collapse: collapse;
+  min-width: 40rem;
+}
+
+caption {
+  font-weight: bold;
+  text-align: left;
+  padding: 0.5rem;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #4A5563;
+  text-align: left;
+}
+
+thead th {
+  color: var(--accent);
+}
