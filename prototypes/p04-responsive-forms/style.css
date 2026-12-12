@@ -1,0 +1,284 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Same palette as the P3 list page, so the two feel like one site */
+:root {
+  --bg: #0F1A1F;      /* Deep teal: page background */
+  --surface: #17272E; /* Header, fields, side panel */
+  --line: #6F949E;    /* Field borders (3:1 or better on both backgrounds) */
+  --text: #E8F1F2;    /* Body text */
+  --muted: #A9C1C6;   /* Hints and small text */
+  --accent: #FF8A65;  /* Links, button, focus */
+  --error: #FF9E9E;   /* Error words and borders, only after someone tries */
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+}
+
+/* ---------- Base: phone first, one column ---------- */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent);
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+/* Header: title and nav wrap onto separate lines on a phone */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-m);
+  background: var(--surface);
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.75rem var(--space-m);
+  border: 2px solid var(--accent);
+  border-radius: var(--space-s);
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* One column: intro, form, then the "what happens next" panel */
+.layout {
+  display: grid;
+  gap: var(--space-l);
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-m);
+}
+
+.intro p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- Form ---------- */
+.field {
+  margin: 0 0 var(--space-l);
+}
+
+/* Labels sit above their fields and stay visible while typing */
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--space-s);
+}
+
+fieldset {
+  min-width: 0;
+  padding: var(--space-m);
+  border: 2px solid var(--line);
+  border-radius: var(--space-s);
+}
+
+legend {
+  padding: 0 0.25rem;
+  font-weight: bold;
+}
+
+/* Radio and checkbox labels sit beside their box, and each row is a big tap target */
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: 2.75rem;
+}
+
+.choice label {
+  margin: 0;
+  font-weight: normal;
+}
+
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- Errors: words and color, only after someone has tried ----------
+   :user-invalid waits until the field was changed or the form was sent,
+   so nothing shows as wrong when the page first loads. */
+.hint-error {
+  display: none;
+}
+
+input:user-invalid,
+textarea:user-invalid {
+  border-color: var(--error);
+}
+
+input:user-invalid + .hint .hint-ok,
+textarea:user-invalid + .hint .hint-ok,
+fieldset:has(input:user-invalid) .hint-ok {
+  display: none;
+}
+
+input:user-invalid + .hint .hint-error,
+textarea:user-invalid + .hint .hint-error,
+fieldset:has(input:user-invalid) .hint-error {
+  display: inline;
+  color: var(--error);
+  font-weight: bold;
+}
+
+/* Error words start with a warning sign, so color isn't the only signal */
+.hint-error::before {
+  content: "⚠ ";
+}
+
+fieldset:has(input:user-invalid) {
+  border-color: var(--error);
+}
+
+/* Submit button: full width on a phone, at least 44px tall */
+button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.75rem var(--space-l);
+  font: inherit;
+  font-weight: bold;
+  color: var(--bg);
+  background: var(--accent);
+  border: none;
+  border-radius: var(--space-s);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--text);
+}
+
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- "What happens next" panel ---------- */
+.next {
+  padding: var(--space-m);
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--space-s);
+}
+
+.next h2 {
+  margin-top: 0;
+}
+
+.next ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.next li + li {
+  margin-top: var(--space-s);
+}
+
+/* ---------- Thank-you page ---------- */
+.thanks {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+}
+
+.thanks a {
+  display: inline-block;
+  padding: var(--space-s) 0;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: var(--space-m);
+  border-top: 2px solid var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Wider screens: form and panel side by side ----------
+   50em is about where a form column can stay readable with a panel beside it. */
+@media (min-width: 50em) {
+  .layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas:
+      "intro intro"
+      "form  next";
+    padding: var(--space-l) var(--space-m);
+  }
+
+  .intro { grid-area: intro; }
+  .suggest-form { grid-area: form; }
+
+  .next {
+    grid-area: next;
+    align-self: start;
+  }
+
+  button {
+    width: auto;
+  }
+}

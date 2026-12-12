@@ -1,0 +1,203 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0F1A1F;      /* Deep teal: page background */
+  --surface: #17272E; /* Tiles, header, sidebar */
+  --line: #3E6470;    /* Tile borders */
+  --text: #E8F1F2;    /* Body text */
+  --muted: #A9C1C6;   /* Dates and small text */
+  --accent: #FF8A65;  /* Links, focus, featured tile */
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Page layout: named grid areas ----------
+   Narrow screens: everything stacks in one column, in HTML order. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "main"
+    "aside"
+    "footer";
+  gap: var(--space-l);
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--space-m);
+}
+
+.site-header { grid-area: header; }
+main { grid-area: main; }
+aside { grid-area: aside; }
+.site-footer { grid-area: footer; }
+
+/* Wider screens: the sidebar sits to the right of main */
+@media (min-width: 50em) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    grid-template-areas:
+      "header header"
+      "main   aside"
+      "footer footer";
+  }
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-m);
+  background: var(--surface);
+  border-radius: var(--space-s);
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.75rem var(--space-m);
+  border: 2px solid var(--accent);
+  border-radius: var(--space-s);
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ---------- Main ---------- */
+h1 {
+  margin: 0 0 var(--space-s);
+  line-height: 1.2;
+}
+
+.welcome {
+  margin: 0 0 var(--space-l);
+  color: var(--muted);
+}
+
+/* ---------- Gallery: as many columns as fit, no fixed count ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* No fixed height: each tile grows to fit its text */
+.tile {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-m);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--space-s);
+}
+
+.tile h3 {
+  margin: 0;
+}
+
+.tile p {
+  margin: 0 0 var(--space-m);
+}
+
+.tile .date {
+  margin-bottom: var(--space-s);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* The Steam link sits at the bottom and is at least 24px tall */
+.tile a {
+  margin-top: auto;
+  display: block;
+  padding: var(--space-s) 0;
+  font-weight: bold;
+}
+
+/* ---------- Featured tile ----------
+   1 / -1 runs from the first grid line to the last, so it fills the whole row
+   at any column count, even one. The page's max-width means the gallery never
+   gets more than three columns, so it never gets wider than three tiles. */
+.tile.featured {
+  grid-column: 1 / -1;
+  border: 3px solid var(--accent);
+  background:
+    linear-gradient(160deg, rgb(255 138 101 / 0.18), transparent 60%),
+    var(--surface);
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 0 var(--space-s);
+  border-radius: var(--space-s);
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* ---------- Sidebar ---------- */
+aside {
+  align-self: start;
+  padding: var(--space-m);
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--space-s);
+}
+
+aside h2 {
+  margin-top: 0;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding-top: var(--space-m);
+  border-top: 2px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+}

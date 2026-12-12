@@ -1,0 +1,202 @@
+/* Width and height include padding and border on every element */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Palette */
+  --bg: #15121D;      /* Night purple: page background */
+  --surface: #211C2E; /* Card and header background */
+  --line: #6A5C8F;    /* Card borders */
+  --text: #EEEAF6;    /* Body text */
+  --muted: #BDB5D0;   /* Secondary text */
+  --accent: #FFD166;  /* Links, stat bars, focus */
+
+  /* The three spacing sizes, reused everywhere */
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Header: title and nav in a flex row that wraps ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-m) var(--space-l);
+  background: var(--surface);
+  border-bottom: 2px solid var(--line);
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Padding makes each nav link at least 44px tall */
+.nav-list a {
+  display: block;
+  padding: 0.75rem var(--space-m);
+  border: 2px solid var(--accent);
+  border-radius: var(--space-s);
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ---------- Main content ---------- */
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-l);
+}
+
+h1 {
+  margin: 0 0 var(--space-s);
+  line-height: 1.2;
+}
+
+.intro {
+  margin: 0 0 var(--space-l);
+  color: var(--muted);
+}
+
+/* ---------- Cards: flex container that wraps ---------- */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+}
+
+/* Each card grows and shrinks from an 18rem base, so one to three fit per row
+   without a media query. Each card is also a flex column. */
+.card {
+  flex: 1 1 18rem;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-m);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--space-s);
+}
+
+.card h3 {
+  margin: 0 0 var(--space-s);
+}
+
+.card p {
+  margin: 0 0 var(--space-m);
+}
+
+/* ---------- Stat list ---------- */
+.stats {
+  margin: 0 0 var(--space-m);
+}
+
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.stats dt {
+  color: var(--muted);
+}
+
+.stats dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  margin: 0;
+}
+
+/* A 5-step bar; the number next to it carries the same information */
+.bar {
+  width: 5rem;
+  height: var(--space-s);
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 0 / calc(var(--score) * 20%) 100% no-repeat,
+    var(--bg);
+  border: 1px solid var(--line);
+}
+
+/* margin-top: auto pushes the link to the bottom of every card */
+.card-link {
+  margin-top: auto;
+  display: block;
+  padding: 0.75rem var(--space-m);
+  border: 2px solid var(--accent);
+  border-radius: var(--space-s);
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.card-link:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ---------- Stat guide ---------- */
+.guide {
+  margin-top: var(--space-l);
+  padding: var(--space-m);
+  border: 2px solid var(--line);
+  border-radius: var(--space-s);
+}
+
+.guide h2 {
+  margin-top: 0;
+}
+
+.guide dt {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.guide dd {
+  margin: 0 0 var(--space-s);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  padding: var(--space-m) var(--space-l);
+  border-top: 2px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+}

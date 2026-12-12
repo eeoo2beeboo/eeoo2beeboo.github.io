@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suggest a Game — Indie Games of 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-title">Indie Games of 2026</p>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="../p03-grid/">The list</a></li>
+        <li><a href="../../">DIGHT 250 hub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <div class="intro">
+      <h1>Suggest a game</h1>
+      <p>Played an indie game from 2026 that belongs on the list? Tell me about it. Fields marked "required" need an answer.</p>
+    </div>
+
+    <form class="suggest-form" action="thanks.html" method="get">
+      <div class="field">
+        <label for="name">Your name (required)</label>
+        <input type="text" id="name" name="name" autocomplete="name" inputmode="text" enterkeyhint="next" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email (required)</label>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" required aria-describedby="email-hint">
+        <p class="hint" id="email-hint">
+          <span class="hint-ok">So I can tell you if your pick makes the list.</span>
+          <span class="hint-error">Check this: an email needs an @ and a domain, like name@example.com.</span>
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="game">Game title (required)</label>
+        <input type="text" id="game" name="game" autocomplete="off" inputmode="text" enterkeyhint="next" aria-describedby="game-hint">
+        <p class="hint" id="game-hint">
+          <span class="hint-ok">The name as it appears on its store page.</span>
+          <span class="hint-error">Add the game's name so I know what to look up.</span>
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="link">Store page link (optional)</label>
+        <input type="url" id="link" name="link" autocomplete="off" inputmode="url" enterkeyhint="next">
+      </div>
+
+      <fieldset class="field" aria-describedby="genre-hint">
+        <legend>Genre (required)</legend>
+        <div class="choices">
+          <div class="choice">
+            <input type="radio" id="genre-roguelike" name="genre" value="roguelike" required>
+            <label for="genre-roguelike">Roguelike or deckbuilder</label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="genre-action" name="genre" value="action">
+            <label for="genre-action">Action or platformer</label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="genre-rpg" name="genre" value="rpg">
+            <label for="genre-rpg">RPG or adventure</label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="genre-coop" name="genre" value="co-op">
+            <label for="genre-coop">Co-op or party game</label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="genre-other" name="genre" value="other">
+            <label for="genre-other">Something else</label>
+          </div>
+        </div>
+        <p class="hint" id="genre-hint">
+          <span class="hint-ok">Pick the closest one.</span>
+          <span class="hint-error">Pick a genre, even if it's "Something else".</span>
+        </p>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>What makes it big? (Pick any.)</legend>
+        <div class="choice">
+          <input type="checkbox" id="big-story" name="big" value="story">
+          <label for="big-story">The story</label>
+        </div>
+        <div class="choice">
+          <input type="checkbox" id="big-music" name="big" value="music">
+          <label for="big-music">The soundtrack</label>
+        </div>
+        <div class="choice">
+          <input type="checkbox" id="big-idea" name="big" value="new-idea">
+          <label for="big-idea">A new idea nobody's done before</label>
+        </div>
+        <div class="choice">
+          <input type="checkbox" id="big-hype" name="big" value="everyone">
+          <label for="big-hype">Everyone I know is playing it</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="why">Why should it make the list? (required)</label>
+        <textarea id="why" name="why" rows="4" autocomplete="off" inputmode="text" enterkeyhint="done" aria-describedby="why-hint"></textarea>
+        <p class="hint" id="why-hint">
+          <span class="hint-ok">A sentence or two is plenty.</span>
+          <span class="hint-error">Tell me at least one reason you like it.</span>
+        </p>
+      </div>
+
+      <button type="submit">Send suggestion</button>
+    </form>
+
+    <aside class="next">
+      <h2>What happens next</h2>
+      <ol>
+        <li>I play or look up every game that gets suggested.</li>
+        <li>The best picks go on the list, and the newest one shows up in "What's new".</li>
+        <li>If yours makes it, I'll email you to say thanks.</li>
+      </ol>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>A DIGHT 250 prototype by eeoo2beeboo. This form doesn't save anything; it's a demo.</p>
+  </footer>
+</body>
+</html>
