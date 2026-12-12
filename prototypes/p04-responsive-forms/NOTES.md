@@ -10,10 +10,11 @@ The AI built most of it, but I added in the extra mobile keyboard support.
 I kept everything it built this time.
 
 ## Dig deeper
-One thing I looked up (MDN link) and what I learned.
+https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode
+I looked up how to add the extra mobile keyboard support. This link is just one of the things I looked up.
 
 ## Open questions
 What I still don't fully understand.
 
 ## Next step: what I tried
-The idea, what happened on my own phone for two fields (which keyboard came up, what filled in), and what I would try next.
+I added some extra keyboard support for mobile. I actually changed it so the URL part would accept anything since it's an optional field, because the URL option restricts it to requiring the https:// before it, meaning copying and pasting a link was almost always the better option.
