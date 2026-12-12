@@ -1,0 +1,118 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #12161C;     /* Dark editor gray (matches the S08 playtest report) */
+  --panel: #1C222B;  /* Field backgrounds */
+  --text: #E3E7ED;   /* Body text */
+  --accent: #7FD18B; /* Green: headings, links, focus */
+  --error: #FF8A80;  /* Soft red: only after someone has tried */
+}
+
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1 {
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Labels sit above their fields and stay visible while typing */
+label {
+  display: block;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 2px solid #7A8696;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+fieldset {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid #7A8696;
+}
+
+legend {
+  padding: 0 0.25rem;
+  font-weight: bold;
+}
+
+/* Radio and checkbox labels sit beside their box, not above it */
+fieldset label {
+  display: inline;
+  font-weight: normal;
+}
+
+.choice {
+  padding: 0.25rem 0;
+}
+
+.hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+/* Swap the hint's words when the email is wrong */
+.hint-error {
+  display: none;
+}
+
+/* :user-invalid only matches after someone has changed the field or tried to send,
+   so nothing is red when the page first loads */
+input:user-invalid {
+  border-color: var(--error);
+}
+
+input:user-invalid + .hint .hint-ok {
+  display: none;
+}
+
+input:user-invalid + .hint .hint-error {
+  display: inline;
+  color: var(--error);
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: bold;
+  color: var(--bg);
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+}
+
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}

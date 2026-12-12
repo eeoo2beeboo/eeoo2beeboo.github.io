@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playtest RSVP — eeoo2beeboo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Playtest RSVP</h1>
+    <p>Help test the prologue of my cyberpunk platformer. Sessions take about 30 minutes. Pick a time and I'll send you the build.</p>
+  </header>
+
+  <main>
+    <form action="thanks.html" method="get">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint">
+        <p class="hint" id="email-hint">
+          <span class="hint-ok">I'll send the download link here.</span>
+          <span class="hint-error">Check this: an email needs an @ and a domain, like name@example.com.</span>
+        </p>
+      </div>
+
+      <fieldset>
+        <legend>Which session can you make?</legend>
+        <div class="choice">
+          <input type="radio" id="session-fri" name="session" value="fri-6pm" required>
+          <label for="session-fri">Friday, 6 PM</label>
+        </div>
+        <div class="choice">
+          <input type="radio" id="session-sat-2" name="session" value="sat-2pm">
+          <label for="session-sat-2">Saturday, 2 PM</label>
+        </div>
+        <div class="choice">
+          <input type="radio" id="session-sat-7" name="session" value="sat-7pm">
+          <label for="session-sat-7">Saturday, 7 PM</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What do you usually play? (Pick any.)</legend>
+        <div class="choice">
+          <input type="checkbox" id="play-platformers" name="plays" value="platformers">
+          <label for="play-platformers">Platformers</label>
+        </div>
+        <div class="choice">
+          <input type="checkbox" id="play-shooters" name="plays" value="shooters">
+          <label for="play-shooters">Shooters</label>
+        </div>
+        <div class="choice">
+          <input type="checkbox" id="play-roguelikes" name="plays" value="roguelikes">
+          <label for="play-roguelikes">Roguelikes</label>
+        </div>
+        <div class="choice">
+          <input type="checkbox" id="play-none" name="plays" value="not-much">
+          <label for="play-none">I don't play many games</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="notes">Anything I should know? (Optional)</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+      </div>
+
+      <button type="submit">Send RSVP</button>
+    </form>
+  </main>
+
+  <footer>
+    <p><a href="../../">Back to the DIGHT 250 hub</a></p>
+  </footer>
+</body>
+</html>
