@@ -1,0 +1,358 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Color + type tokens ----------
+   Warm paper and ink: clean enough to feel professional,
+   cream and terracotta so it doesn't feel cold. */
+:root {
+  --bg: #FBF6EE;      /* Cream paper: page background */
+  --surface: #FFFDF9; /* Warm white: cards and boxes */
+  --line: #DCCDB9;    /* Soft borders (decoration only) */
+  --text: #2B2420;    /* Brown-black ink: body text */
+  --muted: #62574D;   /* Captions, meta text */
+  --accent: #A3461F;  /* Terracotta: links, focus, buttons */
+  --sage: #4F6347;    /* Small labels */
+
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --radius: 0.75rem;
+}
+
+/* Dark mode: same warm idea, lights off */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1E1A17;
+    --surface: #2A2420;
+    --line: #4A4038;
+    --text: #F3ECE3;
+    --muted: #CBBFB2;
+    --accent: #F0A27E;
+    --sage: #AFC4A4;
+  }
+}
+
+/* ---------- Base ---------- */
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  margin: 0 0 var(--space-m);
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: var(--space-l) 0 var(--space-s);
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin: 0 0 var(--space-s);
+}
+
+/* Links are underlined, so color isn't the only clue */
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Keeps paragraphs at a comfortable reading length */
+.prose {
+  max-width: 65ch;
+}
+
+/* ---------- Header + nav (Flexbox) ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-m);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-m);
+}
+
+.site-title {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: var(--space-s) 0.75rem;
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  background: var(--bg);
+  text-decoration: underline;
+}
+
+/* The page you're on gets a filled pill, plus aria-current for screen readers */
+.nav-list a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+/* ---------- Main wrapper ---------- */
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+}
+
+.kicker {
+  margin: 0 0 var(--space-s);
+  color: var(--sage);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lede {
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+/* ---------- Boxes ---------- */
+.box {
+  padding: var(--space-l);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.definition {
+  border-left: 6px solid var(--accent);
+}
+
+.sources {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.sources li + li {
+  margin-top: var(--space-s);
+}
+
+/* ---------- Example cards (Grid outside, Flexbox inside) ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: var(--space-l);
+  margin: var(--space-m) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: var(--space-m) var(--space-m) var(--space-l);
+}
+
+.card-body p {
+  margin: 0 0 var(--space-m);
+}
+
+.card .meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Pushes "Read more" to the bottom so all three line up */
+.card .more {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+/* ---------- Example pages: article + facts sidebar ---------- */
+/* minmax(0, 1fr) lets the column shrink below the image's 1280px width */
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-l);
+}
+
+figure {
+  margin: var(--space-l) 0;
+}
+
+figure img {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+figcaption {
+  margin-top: var(--space-s);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.facts {
+  align-self: start;
+}
+
+.facts h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.facts dl {
+  margin: 0 0 var(--space-l);
+}
+
+.facts dt {
+  color: var(--sage);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0 0 var(--space-m);
+}
+
+/* A link styled like a button: big tap target, still a real <a> */
+.button {
+  display: inline-block;
+  padding: 0.75rem var(--space-m);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+/* Previous / next between the three examples */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-top: var(--space-l);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Placeholders: delete each one (and its class) as you write ---------- */
+.todo {
+  padding: var(--space-s) var(--space-m);
+  border: 2px dashed var(--accent);
+  border-radius: var(--space-s);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: var(--space-l) var(--space-m);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Wider screens ----------
+   50em is where the facts box fits beside the article
+   without squeezing the text under about 45 characters. */
+@media (min-width: 50em) {
+  main {
+    padding: var(--space-l);
+  }
+
+  .example {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: var(--space-l) 3rem;
+  }
+
+  .facts {
+    position: sticky;
+    top: var(--space-m);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

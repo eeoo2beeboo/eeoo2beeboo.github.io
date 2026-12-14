@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two Worlds: Color and Type</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&amp;family=EB+Garamond:ital@0;1&amp;family=Orbitron:wght@700&amp;family=Space+Grotesk&amp;display=swap">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-title">Two Worlds</p>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="mistborn.html">Mistborn</a></li>
+        <li><a href="cyberpunk.html">Cyberpunk</a></li>
+        <li><a href="../../">DIGHT 250 hub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Two worlds, two looks</h1>
+    <p class="lede">Hi Mom! These two pages are about two kinds of stories I love: an epic fantasy series called Mistborn, and a science fiction style called cyberpunk. Each page is colored and lettered to feel like the world it describes. This page explains how.</p>
+
+    <section class="theme" aria-labelledby="mistborn-heading">
+      <h2 id="mistborn-heading">Mistborn: ash, mist, and metal</h2>
+      <p>In Mistborn, ash falls from the sky, which burns with a red sun during the day, and is covered in mist at night. Some people can swallow metal and "burn" it inside of them for power.</p>
+
+      <h3>Colors</h3>
+      <ul class="swatches">
+        <li><span class="swatch swatch-ash"></span><span><strong>Ash</strong> #1B1917: the background, a night sky full of ash</span></li>
+        <li><span class="swatch swatch-smoke"></span><span><strong>Smoke</strong> #2B2622: panels, slightly lighter than the ash</span></li>
+        <li><span class="swatch swatch-mist"></span><span><strong>Mist</strong> #E6E1D8: body text, pale like the mist</span></li>
+        <li><span class="swatch swatch-brass"></span><span><strong>Brass</strong> #D9AE5B: headings and links, for the metals</span></li>
+        <li><span class="swatch swatch-ember"></span><span><strong>Ember</strong> #7A1F1F: the callout box, for the red sun</span></li>
+      </ul>
+
+      <h3>Fonts</h3>
+      <ul class="fonts">
+        <li>
+          <p class="sample sample-cinzel">Cinzel</p>
+          <p>Headings. Its letters are based on ones carved into old Roman stone, so it feels ancient and important, like an empire that has ruled for a thousand years. Bold only.</p>
+        </li>
+        <li>
+          <p class="sample sample-garamond">EB Garamond</p>
+          <p>Body text. It's a revival of a typeface from the 1500s, so the page reads like an old printed book. Regular and italic (for book titles and the intro line).</p>
+        </li>
+      </ul>
+
+      <h3>Contrast results</h3>
+      <table>
+        <caption>Text and background pairs on the Mistborn page (AA needs 4.5:1)</caption>
+        <thead>
+          <tr><th scope="col">Text</th><th scope="col">Background</th><th scope="col">Ratio</th><th scope="col">AA</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mist</td><td>Ash</td><td>13.46:1</td><td>Pass</td></tr>
+          <tr><td>Brass</td><td>Ash</td><td>8.48:1</td><td>Pass</td></tr>
+          <tr><td>Mist</td><td>Smoke</td><td>11.49:1</td><td>Pass</td></tr>
+          <tr><td>Brass</td><td>Smoke</td><td>7.24:1</td><td>Pass</td></tr>
+          <tr><td>Mist</td><td>Ember</td><td>7.89:1</td><td>Pass</td></tr>
+          <tr><td>Brass</td><td>Ember</td><td>4.97:1</td><td>Pass</td></tr>
+        </tbody>
+      </table>
+      <p><a href="mistborn.html">Visit the Mistborn page</a></p>
+    </section>
+
+    <section class="theme" aria-labelledby="cyberpunk-heading">
+      <h2 id="cyberpunk-heading">Cyberpunk: neon in the dark</h2>
+      <p>Cyberpunk stories happen in huge cities at night, lit by neon signs and screens. So the background is nearly black, and the color comes from two bright neon tones, the way it does on a rainy street.</p>
+
+      <h3>Colors</h3>
+      <ul class="swatches">
+        <li><span class="swatch swatch-night"></span><span><strong>Night</strong> #0B0B1A: the background, a city sky with no stars</span></li>
+        <li><span class="swatch swatch-panel"></span><span><strong>Panel</strong> #1A1A3D: panels, like a lit window</span></li>
+        <li><span class="swatch swatch-chrome"></span><span><strong>Chrome</strong> #F2F0FF: body text, the cool white of a screen</span></li>
+        <li><span class="swatch swatch-pink"></span><span><strong>Pink</strong> #FF4FAE: links, a neon sign</span></li>
+        <li><span class="swatch swatch-cyan"></span><span><strong>Cyan</strong> #2DE2E6: headings, the other neon sign</span></li>
+      </ul>
+
+      <h3>Fonts</h3>
+      <ul class="fonts">
+        <li>
+          <p class="sample sample-orbitron">Orbitron</p>
+          <p>Headings. Wide, square letters that look like a spaceship's control panel or a video game menu. Bold only.</p>
+        </li>
+        <li>
+          <p class="sample sample-grotesk">Space Grotesk</p>
+          <p>Body text. Clean and modern with a slightly techy shape, and much easier to read in paragraphs than Orbitron. Regular only.</p>
+        </li>
+      </ul>
+
+      <h3>Contrast results</h3>
+      <table>
+        <caption>Text and background pairs on the cyberpunk page (AA needs 4.5:1)</caption>
+        <thead>
+          <tr><th scope="col">Text</th><th scope="col">Background</th><th scope="col">Ratio</th><th scope="col">AA</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Chrome</td><td>Night</td><td>17.35:1</td><td>Pass</td></tr>
+          <tr><td>Cyan</td><td>Night</td><td>12.19:1</td><td>Pass</td></tr>
+          <tr><td>Pink</td><td>Night</td><td>6.48:1</td><td>Pass</td></tr>
+          <tr><td>Chrome</td><td>Panel</td><td>14.84:1</td><td>Pass</td></tr>
+          <tr><td>Cyan</td><td>Panel</td><td>10.43:1</td><td>Pass</td></tr>
+          <tr><td>Pink</td><td>Panel</td><td>5.55:1</td><td>Pass</td></tr>
+        </tbody>
+      </table>
+      <p><a href="cyberpunk.html">Visit the cyberpunk page</a></p>
+    </section>
+
+    <section aria-labelledby="both-heading">
+      <h2 id="both-heading">On both pages</h2>
+      <ul>
+        <li>Links are underlined, so you can spot them without relying on color.</li>
+        <li>Lines of text stop at about 65 characters, so your eyes don't get lost going back to the start of the next line.</li>
+        <li>Each page loads only the font weights it uses, so it loads faster.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>A DIGHT 250 prototype by eeoo2beeboo. Contrast ratios checked with the WCAG 2 formula.</p>
+  </footer>
+</body>
+</html>

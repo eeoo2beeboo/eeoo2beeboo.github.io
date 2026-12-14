@@ -1,0 +1,151 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Palette: 5 colors, all hex ----------
+   A city at night: dark streets lit by neon signs. */
+:root {
+  --night: #0B0B1A;  /* Background: the night sky over the city */
+  --panel: #1A1A3D;  /* Raised panels: a lit window */
+  --chrome: #F2F0FF; /* Body text: cool white, like screen light */
+  --pink: #FF4FAE;   /* Links and buttons: neon sign */
+  --cyan: #2DE2E6;   /* Headings: the other neon sign */
+
+  --font-head: "Orbitron", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--chrome);
+  background: var(--night);
+}
+
+h1,
+h2 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--cyan);
+  overflow-wrap: break-word; /* Orbitron is wide; long words wrap instead of spilling out */
+}
+
+/* The glow is decoration only; the text is readable without it */
+h1 {
+  font-size: clamp(1.75rem, 1.25rem + 2.5vw, 2.75rem);
+  margin: 0 0 1rem;
+  text-shadow: 0 0 0.5em rgb(45 226 230 / 0.6);
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 2.5rem 0 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Underlined, so links don't rely on color alone */
+a {
+  color: var(--pink);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* ---------- Header + nav ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--panel);
+  border-bottom: 2px solid var(--pink);
+}
+
+.site-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--pink);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.25rem 0;
+  color: var(--chrome);
+}
+
+.nav-list a[aria-current="page"] {
+  color: var(--pink);
+  text-decoration-thickness: 3px;
+}
+
+/* ---------- Reading column: about 65 characters per line ---------- */
+main {
+  max-width: 65ch;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.lede {
+  font-size: 1.3rem;
+}
+
+/* "Spot it" checklist: neon-edged panels */
+.traits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.traits li {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border-left: 4px solid var(--pink);
+}
+
+/* Examples: title in cyan, year in white */
+.examples {
+  padding-left: 1.25rem;
+}
+
+.examples li + li {
+  margin-top: 0.5rem;
+}
+
+.examples cite {
+  font-style: normal;
+  color: var(--cyan);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 1.5rem;
+  border-top: 2px solid var(--panel);
+  font-size: 1rem;
+  text-align: center;
+}

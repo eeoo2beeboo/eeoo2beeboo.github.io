@@ -1,0 +1,159 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Palette: 5 colors, all hex ----------
+   A world where ash falls from the sky and mist comes out at night. */
+:root {
+  --ash: #1B1917;   /* Background: ash-covered night */
+  --smoke: #2B2622; /* Raised panels: a little lighter than the ash */
+  --mist: #E6E1D8;  /* Body text: pale mist */
+  --brass: #D9AE5B; /* Headings and links: the metals the magic runs on */
+  --ember: #7A1F1F; /* Callout background: the red sun */
+
+  --font-head: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-body: "EB Garamond", Garamond, Georgia, serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.25rem; /* Garamond runs small, so the base size goes up */
+  line-height: 1.6;
+  color: var(--mist);
+  background: var(--ash);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--brass);
+}
+
+h1 {
+  font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 2.5rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+/* Underlined, so links don't rely on color alone */
+a {
+  color: var(--brass);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* ---------- Header + nav ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--smoke);
+  border-bottom: 2px solid var(--brass);
+}
+
+.site-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--brass);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.25rem 0;
+  color: var(--mist);
+}
+
+.nav-list a[aria-current="page"] {
+  color: var(--brass);
+  text-decoration-thickness: 3px;
+}
+
+/* ---------- Reading column: about 65 characters per line ---------- */
+main {
+  max-width: 65ch;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.lede {
+  font-size: 1.4rem;
+  font-style: italic;
+}
+
+/* The four metals, each in its own panel */
+.metals {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metals li {
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--smoke);
+  border-left: 4px solid var(--brass);
+}
+
+.metals p {
+  margin: 0.25rem 0 0;
+}
+
+/* Callout on the red-sun background */
+.callout {
+  margin: 2.5rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--ember);
+  border: 2px solid var(--brass);
+}
+
+.callout h2 {
+  margin-top: 0;
+}
+
+.callout p {
+  margin-bottom: 0;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 1.5rem;
+  border-top: 2px solid var(--smoke);
+  font-size: 1rem;
+  text-align: center;
+}
